@@ -34,7 +34,6 @@ If the only configuration options for the variables are `color` or `icon`, or al
 | `icon_connection`            | repeated symbol that spans gap between left and right sides of prompt                         | `icon`    |         |
 | `min_cols`                   | if using one-line prompt, Tide attempts to have at least this many columns for you to type in | `integer` | `34`    |
 | `pad_items`                  | if true, add a space before and after each item                                               | `boolean` | ?       |
-| `transient_enabled`          | if true, transient prompts are enabled                                                        | `boolean` | `false` |
 
 ### left_prompt
 
@@ -47,7 +46,7 @@ If the only configuration options for the variables are `color` or `icon`, or al
 | `separator_same_color` | string to separate items with the same background color   | `string`  |
 | `suffix`               | string to put at the end of the left prompt               | `string`  |
 
-The default `tide_left_prompt_items` varies on configuration, but is `[pwd git newline]` for `rainbow` and `classic` configurations, and is `[pwd git newline character]` for the `lean` configuration.
+The default `tide_left_prompt_items` varies on configuration, but is `[pwd git jj newline]` for `rainbow` and `classic` configurations, and is `[pwd git jj newline character]` for the `lean` configuration.
 
 ### right_prompt
 
@@ -101,7 +100,7 @@ If an item version is _italicized_, it is for a version that may not have been r
 | Item                          | Description                              | Version |
 | ----------------------------- | ---------------------------------------- | ------- |
 | [aws](#aws)                   | AWS profile/region                       | 5.3     |
-| [bun](#bun)                   | bun                                      | _6.2_   |
+| [bun](#bun)                   | bun                                      | 6.2   |
 | [character](#character)       | prompt symbol; turns red on error        | 1.0     |
 | [cmd_duration](#cmd_duration) | duration of the last run command         | 1.0     |
 | [context](#context)           | user@hostname in ssh or root             | 1.0     |
@@ -113,6 +112,7 @@ If an item version is _italicized_, it is for a version that may not have been r
 | [git](#git)                   | git repository status                    | 1.0     |
 | [go](#go)                     | go version                               | 5.0     |
 | [java](#java)                 | java version                             | 5.1     |
+| [jj](#jj)                     | jj repository status (replaces git when in jj repo)      | 7.0.3   |
 | [jobs](#jobs)                 | presence of background jobs              | 2.4     |
 | [kubectl](#kubectl)           | current kubernetes cluster/namespace     | 5.0     |
 | [nix_shell](#nix_shell)       | whether the current shell is a nix shell | 5.4     |
@@ -276,6 +276,12 @@ As an example, `feature/a-long-branch-name` becomes:
 | `bg_color` | background color of java item | `color` |
 | `color`    | color of java item            | `color` |
 | `icon`     | java icon                     | `icon`  |
+
+### jj
+
+| Variable   | Description                   | Type    |
+| ---------- | ----------------------------- | ------- |
+| `color`    | color of jj parentheses (jj log has color)           | `color` |
 
 ### jobs
 
