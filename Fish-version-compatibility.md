@@ -9,7 +9,7 @@ Note that there's rarely any reason to not be running the latest version of Fish
 
 If for some reason you can't use the latest version of Fish, consult this table to see which Tide version you can use.
 
-To install a specific Tide version, for example, v4.1.1, you would run `fisher install ilancosman/tide@v4.1.1`.
+To install a specific Tide version, for example, v4.1.1, you would run `fisher install plttn/tide@v4.1.1`.
 
 | Fish version    | Latest compatible Tide version |
 | --------------- | ------------------------------ |
