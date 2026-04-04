@@ -9,7 +9,7 @@ The following sections contain tables of variable names, their descriptions, and
 | `list`    | collection of other types                  |
 | `string`  | sequence of characters                     |
 
-- Variables in these sections will be denoted as `foo_bar` but will actually be `tide_<INSERT HEADER>_foo_bar` unless otherwise stated.
+- Most variables in these sections will be denoted as `foo_bar` but will actually be `tide_<INSERT HEADER>_foo_bar`.
 - You can take a look at the default configurations in `~/.config/fish/functions/tide/configure/configs` for inspiration.
 - Modify variables using `set --universal` from the command line or `set --global` in your `config.fish` file.
 - Use the sidebar to find the variables you're looking for quickly.
@@ -279,9 +279,12 @@ As an example, `feature/a-long-branch-name` becomes:
 
 ### jj
 
-| Variable   | Description                   | Type    |
-| ---------- | ----------------------------- | ------- |
-| `color`    | color of jj parentheses (jj log has color)           | `color` |
+| Variable | Description | Type | Default |
+| --- | --- | --- | --- |
+| color | Color of jj parentheses and icon. | color |  |
+| bg_color | Background color of the jj item. If not normal, color will be used as foreground. | color |  |
+| show_description | Whether to show the description of the current change. | boolean |  |
+| description_length | Length to truncate the description at. 0 disables truncation. | integer | 24 |
 
 ### jobs
 
