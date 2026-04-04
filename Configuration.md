@@ -281,10 +281,10 @@ As an example, `feature/a-long-branch-name` becomes:
 
 | Variable | Description | Type | Default |
 | --- | --- | --- | --- |
-| color | Color of jj parentheses and icon. | color |  |
-| bg_color | Background color of the jj item. If not normal, color will be used as foreground. | color |  |
-| show_description | Whether to show the description of the current change. | boolean |  |
-| description_length | Length to truncate the description at. 0 disables truncation. | integer | 24 |
+| `color` | Color of jj parentheses and icon. | `color` |  |
+| `bg_color` | Background color of the jj item. If not normal, color will be used as foreground. | `color` |  |
+| `show_description` | Whether to show the description of the current change. | `boolean` | `true` |
+| `description_length` | Length to truncate the description at. 0 disables truncation. | `integer` | 24 |
 
 ### jobs
 
