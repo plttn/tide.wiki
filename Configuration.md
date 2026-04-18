@@ -46,7 +46,7 @@ If the only configuration options for the variables are `color` or `icon`, or al
 | `separator_same_color` | string to separate items with the same background color   | `string`  |
 | `suffix`               | string to put at the end of the left prompt               | `string`  |
 
-The default `tide_left_prompt_items` varies on configuration, but is `[pwd git jj newline]` for `rainbow` and `classic` configurations, and is `[pwd git jj newline character]` for the `lean` configuration.
+The default `tide_left_prompt_items` varies on configuration, but is `[pwd vcs newline]` for `rainbow` and `classic` configurations, and is `[pwd vcs newline character]` for the `lean` configuration.
 
 ### right_prompt
 
@@ -131,6 +131,7 @@ If an item version is _italicized_, it is for a version that may not have been r
 | [terraform](#terraform)       | terraform workspace                      | 5.1     |
 | [time](#time)                 | current time                             | 1.0     |
 | [toolbox](#toolbox)           | whether we are in a toolbox              | 5.1     |
+| vcs                           | Meta item for both git and jj. configuration for each is controlled via git/jj variables | 7.0.13|
 | [vi_mode](#vi_mode)           | vi bind mode display                     | 2.4     |
 | [zig](#zig)                   | zig version                              | 6.1     |
 | newline                       | new line                                 | 1.0     |
@@ -234,6 +235,10 @@ show you `user@foo.bar.baz`, 1 would show you `user@foo`, and 0 would show you
 
 ### git
 
+> [!NOTE]
+> While the settings are scoped to `git_`, adding the item to your prompt is controlled by the meta `vcs` item.
+
+
 | Variable              | Description                                                            | Type      | Default |
 | --------------------- | ---------------------------------------------------------------------- | --------- | ------- |
 | `bg_color`            | default background color of the git_item                               | `color`   |         |
@@ -278,6 +283,9 @@ As an example, `feature/a-long-branch-name` becomes:
 | `icon`     | java icon                     | `icon`  |
 
 ### jj
+
+> [!NOTE]
+> While the settings are scoped to `jj_`, adding the item to your prompt is controlled by the meta `vcs` item.
 
 | Variable | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -370,6 +378,7 @@ The default `tide_pwd_markers` `list` is:
 - `.citc`
 - `.git`
 - `.hg`
+- `.jj`
 - `.node-version`
 - `.python-version`
 - `.ruby-version`
@@ -379,7 +388,7 @@ The default `tide_pwd_markers` `list` is:
 - `CVS`
 - `Cargo.toml`
 - `build.zig`
-- `bun.lockb` _not yet released_
+- `bun.lockb`
 - `composer.json`
 - `go.mod`
 - `package.json`
