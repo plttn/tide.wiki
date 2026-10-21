@@ -291,8 +291,34 @@ As an example, `feature/a-long-branch-name` becomes:
 | --- | --- | --- | --- |
 | `color` | Color of jj parentheses and icon. | `color` |  |
 | `bg_color` | Background color of the jj item. If not normal, color will be used as foreground. | `color` |  |
-| `show_description` | Whether to show the description of the current change. | `boolean` | `true` |
+| `icon` | Icon of the jj item. | `icon` |  |
+| `show_description` | Whether to show the description of the current change. | `boolean` | `true` (`false` for new installs) |
 | `description_length` | Length to truncate the description at. 0 disables truncation. | `integer` | 24 |
+| `bookmark_length` | Length to truncate each bookmark name at. 0 disables truncation. | `integer` | 24 |
+| `ancestor_bookmark_limit` | How many of the nearest bookmarked ancestors to show. 0 shows all of them. | `integer` | 0 (1 for new installs) |
+| `fit_width` | Shorten the jj item when the terminal is too narrow to show it in full alongside the directory. | `boolean` | unset (`true` for new installs) |
+
+Lengths and limits only accept whole numbers. Any other value falls back to the default.
+
+The "new installs" defaults come from `tide configure`. If you set Tide up before these options existed, the variables are unset and the old behavior stays. Run `tide configure` or set them yourself to get the new defaults:
+
+```fish
+set -U tide_jj_show_description false
+set -U tide_jj_ancestor_bookmark_limit 1
+set -U tide_jj_fit_width true
+```
+
+With `fit_width` on, the jj item gives way to the directory: when the top line is too narrow, it drops parts in this order until the directory fits in full:
+
+1. The description
+2. The ancestor bookmarks
+3. The commit id
+4. Part of the bookmark name at `@` (it is cut shorter)
+5. That bookmark itself, leaving only the change id, status and the ↑/↓ counts
+
+If even the shortest version doesn't fit, the directory is truncated as usual. Fitting only applies when the jj item is on the left side of the top prompt line, and it adjusts when you resize the terminal.
+
+An empty, undescribed `@` (jj's scratch change on top of your work) isn't counted in the ↑ ahead count, so a fresh checkout of trunk doesn't show ↑1.
 
 ### jobs
 
